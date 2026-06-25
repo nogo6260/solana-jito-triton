@@ -6978,6 +6978,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64"
 
 [[package]]
+name = "shm-stream"
+version = "0.1.0"
+source = "git+https://github.com/nogo6260/shm-stream.git?branch=feat%2Falt-query#f05f7e9ebd7e2367e744878be3c0cdd2f4e021fb"
+dependencies = [
+ "libc",
+ "memmap2 0.9.10",
+]
+
+[[package]]
 name = "shuttle"
 version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8311,6 +8320,7 @@ dependencies = [
  "solana-leader-schedule",
  "solana-ledger",
  "solana-loader-v3-interface",
+ "solana-lookup",
  "solana-measure",
  "solana-message",
  "solana-metrics",
@@ -9481,6 +9491,18 @@ dependencies = [
  "tempfile",
  "tokio-util 0.7.18",
  "trees",
+]
+
+[[package]]
+name = "solana-lookup"
+version = "4.0.3"
+dependencies = [
+ "shm-stream",
+ "solana-account",
+ "solana-address-lookup-table-interface",
+ "solana-pubkey 4.1.0",
+ "solana-runtime",
+ "solana-signer",
 ]
 
 [[package]]

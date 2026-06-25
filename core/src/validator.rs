@@ -1883,6 +1883,21 @@ impl Validator {
             )
         });
 
+        {
+            eprintln!("startup ALT server");
+            use solana_lookup::{BankProvider, DEFAULT_ADDR, spawn_server};
+            use std::sync::Arc;
+            let provider = BankProvider(Arc::clone(&bank_forks));
+            match spawn_server(provider, None) {
+                Err(e) => warn!("failed to start ALT server: {e}"),
+                Ok(handle) => {
+                    eprintln!("started ALT server on {}", DEFAULT_ADDR);
+                    // Keep the handle alive so the socket file persists.
+                    std::mem::forget(handle);
+                }
+            }
+        }
+
         Ok(Self {
             log_config: config.log_config.clone(),
             exit,
